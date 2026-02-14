@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      font-family: Arial, sans-serif;
+    }
+
+    .floating-photo {
+      position: absolute;
+      bottom: -200px;
+      width: 180px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px pink;
+      animation: floatUp 8s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    #textScreen {
+      position: absolute;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      color: pink;
+      font-size: 60px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="bgm" src="take_a_look.mp3" autoplay></audio>
+
+<div id="textScreen">
+  <h1>Happy Valentines Day love.</h1>
+</div>
+
+<script>
+  const photos = [
+    "tilka1.jpeg","tilka2.jpeg","tilka3.jpeg","tilka4.jpeg","tilka5.jpeg",
+    "tilka6.jpeg","tilka7.jpeg","tilka8.jpeg","tilka9.jpeg","tilka10.jpeg",
+    "tilka11.jpeg","tilka12.jpeg","tilka13.jpeg","tilka14.jpeg","tilka15.jpeg",
+    "tilka16.jpeg","tilka17.jpeg","tilka18.jpeg","tilka19.jpeg","tilka20.jpeg"
+  ];
+
+  let index = 0;
+
+  function createFloatingPhoto() {
+    if (index >= photos.length) return;
+
+    const img = document.createElement("img");
+    img.src = photos[index];
+    img.classList.add("floating-photo");
+
+    // Random horizontal position
+    img.style.left = Math.random() * 80 + "%";
+
+    document.body.appendChild(img);
+
+    // Remove image after animation
+    setTimeout(() => {
+      img.remove();
+    }, 8000);
+
+    index++;
+  }
+
+  // Create new floating photo every 1.2 sec
+  const floatInterval = setInterval(createFloatingPhoto, 1200);
+
+  // Stop after 25 sec and show final text
+  setTimeout(() => {
+    clearInterval(floatInterval);
+    document.getElementById("textScreen").style.opacity = "1";
+  }, 25000);
+</script>
+
+</body>
+</html>
